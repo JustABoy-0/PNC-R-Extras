@@ -1,0 +1,32 @@
+package net.mcreator.usefulmod.block;
+
+import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.core.BlockPos;
+
+import net.mcreator.usefulmod.procedures.PoisonFluidMobplayerCollidesBlockProcedure;
+import net.mcreator.usefulmod.init.UsefulModModFluids;
+
+public class PoisonFluidBlock extends LiquidBlock {
+	public PoisonFluidBlock() {
+		super(UsefulModModFluids.POISON_FLUID.get(), BlockBehaviour.Properties.of().mapColor(MapColor.WATER).strength(100f).noCollission().noLootTable().liquid().pushReaction(PushReaction.DESTROY).sound(SoundType.EMPTY).replaceable());
+	}
+
+	@Override
+	public int getLightBlock(BlockState state, BlockGetter worldIn, BlockPos pos) {
+		return 6;
+	}
+
+	@Override
+	public void entityInside(BlockState blockstate, Level world, BlockPos pos, Entity entity) {
+		super.entityInside(blockstate, world, pos, entity);
+		PoisonFluidMobplayerCollidesBlockProcedure.execute(entity);
+	}
+}
